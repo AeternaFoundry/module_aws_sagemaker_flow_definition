@@ -138,7 +138,7 @@ EOT
         v.human_loop_config.task_keywords == null || (alltrue([for x in v.human_loop_config.task_keywords : (length(x) >= 1 && length(x) <= 30) && (can(regex("^[0-9A-Za-z]+( [0-9A-Za-z]+)*$", x)))]))
       )
     ])
-    error_message = "all of: must be between 1 and 30 characters"
+    error_message = "all of: must be between 1 and 30 characters; must match ^[0-9A-Za-z]+( [0-9A-Za-z]+)*$"
   }
   validation {
     condition = alltrue([
@@ -162,7 +162,7 @@ EOT
         (can(regex("^(https|s3)://([^/])/?(.*)$", v.output_config.s3_output_path))) && (length(v.output_config.s3_output_path) >= 1 && length(v.output_config.s3_output_path) <= 512)
       )
     ])
-    error_message = "all of: must be between 1 and 512 characters"
+    error_message = "all of: must match ^(https|s3)://([^/])/?(.*)$; must be between 1 and 512 characters"
   }
   # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
